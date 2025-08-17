@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVACONT - Soluții Contabile Moderne</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --nova-blue: #5d82f7;
+            --cont-green: #4caf50;
+            --accent-color: #64ffda;
+            --font-family: 'Poppins', sans-serif;
+            --border-radius: 8px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: rgba(18, 18, 18, 0.8);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .logo .nova {
+            color: var(--nova-blue);
+        }
+        
+        .logo .cont {
+            color: var(--cont-green);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 400;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.7)), url('https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=2940&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding-top: 60px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+        }
+        
+        .hero-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--nova-blue), var(--cont-green));
+            color: var(--bg-dark);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-button:hover {
+            transform: scale(1.05);
+        }
+
+        .section {
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .services-grid, .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--cont-green);
+        }
+        
+        .service-card i {
+            font-size: 3rem;
+            color: var(--cont-green);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .service-card:hover i {
+            color: var(--nova-blue);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .service-card p {
+            color: var(--text-muted);
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--bg-card);
+        }
+        
+        .testimonial-card {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 30px;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--nova-blue);
+        }
+
+        /* Stats Section */
+        .stat-item {
+            background-color: var(--bg-card);
+            padding: 40px 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stat-item h4 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cont-green);
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background-color: var(--bg-card);
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: var(--bg-dark);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            color: var(--text-muted);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 20px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Simulator Section */
+        #simulator {
+            background-color: var(--bg-card);
+        }
+
+        .simulator-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-dark);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+
+        .simulator-box .form-group {
+            margin-bottom: 25px;
+        }
+
+        .simulator-box label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .simulator-box input, .simulator-box select {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--text-muted);
+            border-radius: var(--border-radius);
+            color: var(--text-light);
+            font-family: var(--font-family);
+            transition: border-color 0.3s;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3e%3cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5em;
+        }
+        
+        .simulator-box select {
+            cursor: pointer;
+        }
+
+        .simulator-box input:focus, .simulator-box select:focus {
+            outline: none;
+            border-color: var(--cont-green);
+        }
+        
+        .results {
+            margin-top: 30px;
+            border-top: 2px solid var(--bg-card);
+            padding-top: 25px;
+        }
+
+        .results h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--nova-blue);
+        }
+
+        .results p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+        
+        .results p span {
+            font-weight: 600;
+            color: var(--cont-green);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-muted);
+            border-top: 1px solid var(--bg-card);
+        }
+        
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding-top: 1.5rem;
+            }
+            .nav-links {
+                margin-top: 1.5rem;
+                gap: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <div class="logo"><span class="nova">NOVA</span><span class="cont">CONT</span></div>
+            <ul class="nav-links">
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#statistici">Statistici</a></li>
+                <li><a href="#simulator">Simulator</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Simplificăm finanțele pentru un viitor <span class="nova">NOVA</span><span class="cont">CONT</span></h1>
+                <p>O abordare modernă a contabilității, cu soluții inteligente pentru afaceri în creștere.</p>
+                <a href="#simulator" class="hero-button">Calculează economii</a>
+            </div>
+        </section>
+
+        <section id="servicii" class="section">
+            <div class="container">
+                <h2 class="section-title">Servicii create pentru succes</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Contabilitate Digitală</h3>
+                        <p>Tehnologie de ultimă oră pentru o gestiune financiară eficientă și transparentă.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Consultanță Proactivă</h3>
+                        <p>Nu doar ținem evidența, ci oferim soluții creative pentru optimizare fiscală.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-users-cog"></i>
+                        <h3>Salarii și Resurse Umane</h3>
+                        <p>O echipă dedicată care se ocupă de toate aspectele administrative ale angajaților.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="statistici" class="section">
+            <div class="container">
+                <h2 class="section-title">Cifre cheie</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>+150</h4>
+                        <p>Clienți satisfăcuți</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10+</h4>
+                        <p>Ani de experiență</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>99%</h4>
+                        <p>Rată de retenție</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section">
+            <div class="container">
+                <h2 class="section-title">Ce spun clienții noștri</h2>
+                <div class="testimonial-card">
+                    <p>"Colaborarea cu NOVACONT a transformat modul în care gestionăm finanțele. Serviciile lor sunt de o calitate excepțională și ne oferă liniștea de care aveam nevoie."</p>
+                    <p class="testimonial-author">- Maria Popescu, Director General</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulator" class="section">
+            <div class="container">
+                <h2 class="section-title">Calculator de optimizare fiscală</h2>
+                <div class="simulator-box">
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 30px;">Introdu datele afacerii tale pentru a estima economiile fiscale pe care le-ai putea obține cu un parteneriat cu NOVACONT.</p>
+                    <div class="form-group">
+                        <label for="company-type">Tip companie</label>
+                        <select id="company-type">
+                            <option value="micro">Microîntreprindere (venit anual &lt; 25 mil. MDL)</option>
+                            <option value="srl">SRL (Impozit pe profit)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly-income">Venitul lunar al companiei (MDL)</label>
+                        <input type="number" id="monthly-income" placeholder="Ex: 25000">
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly-expenses">Cheltuieli lunare (MDL)</label>
+                        <input type="number" id="monthly-expenses" placeholder="Ex: 10000">
+                    </div>
+                    <div class="results">
+                        <p>Economie lunară estimată: <span id="monthly-savings">0</span> MDL</p>
+                        <p>Economie anuală estimată: <span id="yearly-savings">0</span> MDL</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="container">
+                <h2 class="section-title">Întrebări frecvente</h2>
+                <div class="faq-container" style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Cum pot solicita o ofertă personalizată?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Cel mai simplu mod este să ne contactați direct prin e-mail la <a href="mailto:office@novacont.ro" style="color:var(--nova-blue);">office@novacont.ro</a>. Vă vom contacta în cel mai scurt timp pentru a discuta nevoile afacerii dumneavoastră și pentru a vă oferi o estimare exactă a costurilor.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Ce documente sunt necesare pentru a începe colaborarea?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Pentru a demara un parteneriat, avem nevoie de câteva documente de bază, precum certificatul de înregistrare al companiei, actele de identitate ale administratorilor și, dacă este cazul, documente contabile din perioadele anterioare. Vom oferi o listă detaliată și completă în timpul primei noastre discuții.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Oferiți și consultanță pentru înființare de firmă?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Da, oferim servicii complete de consultanță și asistență pentru înființarea de noi companii, de la alegerea formei juridice potrivite (SRL, PFA, etc.) până la depunerea documentației necesare la Registrul Comerțului.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="logo"><span class="nova">NOVA</span><span class="cont">CONT</span></div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p style="margin-top: 15px;">&copy; 2025 NOVACONT. Toate drepturile rezervate.</p>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', event => {
+                const parent = item.parentNode;
+                parent.classList.toggle('active');
+            })
+        });
+
+        const companyTypeSelect = document.getElementById('company-type');
+        const monthlyIncomeInput = document.getElementById('monthly-income');
+        const monthlyExpensesInput = document.getElementById('monthly-expenses');
+        const monthlySavingsSpan = document.getElementById('monthly-savings');
+        const yearlySavingsSpan = document.getElementById('yearly-savings');
+
+        function calculateSavings() {
+            const companyType = companyTypeSelect.value;
+            const income = parseFloat(monthlyIncomeInput.value) || 0;
+            const expenses = parseFloat(monthlyExpensesInput.value) || 0;
+
+            if (income <= 0) {
+                monthlySavingsSpan.textContent = '0';
+                yearlySavingsSpan.textContent = '0';
+                return;
+            }
+
+            let estimatedSavings = 0;
+
+            if (companyType === 'srl') {
+                const profit = income - expenses;
+                const standardTax = profit * 0.12;
+                estimatedSavings = standardTax * 0.08; 
+            } else if (companyType === 'micro') {
+                const standardTax = income * 0.03;
+                estimatedSavings = standardTax * 0.06;
+            }
+
+            const monthlySavings = estimatedSavings;
+            const yearlySavings = monthlySavings * 12;
+
+            monthlySavingsSpan.textContent = monthlySavings.toFixed(2);
+            yearlySavingsSpan.textContent = yearlySavings.toFixed(2);
+        }
+
+        monthlyIncomeInput.addEventListener('input', calculateSavings);
+        monthlyExpensesInput.addEventListener('input', calculateSavings);
+        companyTypeSelect.addEventListener('change', calculateSavings);
+
+        calculateSavings();
+    </script>
+</body>
+</html>
